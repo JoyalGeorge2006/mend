@@ -1,0 +1,5 @@
+<resources>
+    <string name="app_name">Mend</string>
+    <string name="channel_doses">Dose reminders</string>
+    <string name="channel_doses_desc">One alert for each dose of medicine</string>
+</resources>

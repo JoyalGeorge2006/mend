@@ -1,0 +1,5 @@
+<resources>
+    <style name="Theme.Mend" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">@color/seed_surface</item>
+    </style>
+</resources>
