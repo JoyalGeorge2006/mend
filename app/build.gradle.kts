@@ -4,6 +4,8 @@ plugins {
     id("org.jetbrains.kotlin.plugin.compose")
 }
 
+val releaseKeystore = rootProject.file("keystore/mend.jks")
+
 android {
     namespace = "app.mend"
     compileSdk = 35
@@ -16,19 +18,25 @@ android {
         versionName = "1.0"
     }
 
-    signingConfigs {
-        create("release") {
-            storeFile = file("../keystore/mend.jks")
-            storePassword = "mendrelease"
-            keyAlias = "mend"
-            keyPassword = "mendrelease"
+    // The release key is deliberately kept outside this repository. Drop one at
+    // keystore/mend.jks to sign a release build; without it the release APK builds unsigned.
+    if (releaseKeystore.exists()) {
+        signingConfigs {
+            create("release") {
+                storeFile = releaseKeystore
+                storePassword = System.getenv("MEND_STORE_PASSWORD") ?: "mendrelease"
+                keyAlias = System.getenv("MEND_KEY_ALIAS") ?: "mend"
+                keyPassword = System.getenv("MEND_KEY_PASSWORD") ?: "mendrelease"
+            }
         }
     }
 
     buildTypes {
         release {
             isMinifyEnabled = false
-            signingConfig = signingConfigs.getByName("release")
+            if (releaseKeystore.exists()) {
+                signingConfig = signingConfigs.getByName("release")
+            }
         }
     }
 

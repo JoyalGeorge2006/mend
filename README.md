@@ -65,7 +65,7 @@ gradle assembleRelease
 
 The APK lands at `app/build/outputs/apk/release/app-release.apk`.
 
-Release signing is read from `keystore/mend.jks` (see `app/build.gradle.kts`). That keystore
+Release signing is read from `keystore/mend.jks` when that file exists (see `app/build.gradle.kts`); without it the release APK builds unsigned, which is what a fresh clone does. That keystore
 is deliberately not in this repository: it is kept outside the repo so anyone rebuilding
 from a clone either drops in their own key or builds unsigned. The key used for the first
 build is held by the owner; installing over an existing Mend build requires the same key.
